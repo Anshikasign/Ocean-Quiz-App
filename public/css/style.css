@@ -1,0 +1,167 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Fredoka One', cursive;
+    background: linear-gradient(180deg, #5fc9f8 0%, #0077be 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 3rem;
+    border-radius: 50px; /* Bubbly rounded corners */
+    border: 8px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+.title {
+    font-size: 3.5rem;
+    text-shadow: 4px 4px #ff7f50; /* Coral shadow */
+}
+
+/* Container Fix */
+.main-ocean-card {
+    display: flex;
+    gap: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 40px;
+    border-radius: 50px;
+    border: 8px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    max-width: 900px;
+    position: relative;
+    z-index: 1; /* Keeps it above the background bubbles */
+}
+
+/* Float Animation - Keep it gentle */
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+.floating-left {
+    animation: float 5s ease-in-out infinite;
+}
+
+/* Buttons and List styling */
+.genre-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.leaderboard-section {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 25px;
+    border-radius: 30px;
+    min-width: 280px;
+}
+
+.score-list {
+    list-style: none;
+    padding: 0;
+}
+
+.score-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(255,255,255,0.2);
+}
+
+.yellow-text { color: #ffeb3b; }
+.btn-teal { background-color: #20b2aa; color: white; }
+.btn-purple { background-color: #6a5acd; color: white; }
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    margin: 10px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+    box-shadow: 0 8px 0 #b3593a; /* Darker bottom for a 3D cartoon look */
+    transition: all 0.2s ease;
+}
+
+.btn-coral { background-color: #ff7f50; color: white; }
+.btn-sand { background-color: #f4a460; color: white; }
+
+.btn:hover {
+    transform: scale(1.1) rotate(2deg);
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #b3593a;
+}
+
+/* Simple Bubble Animation */
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: rise 10s infinite ease-in;
+}
+
+@keyframes rise {
+    0% { bottom: -100px; transform: translateX(0); }
+    50% { transform: translateX(50px); }
+    100% { bottom: 110vh; transform: translateX(-50px); }
+}
+
+.bubble-1 { width: 40px; height: 40px; left: 10%; animation-duration: 8s; }
+.bubble-2 { width: 20px; height: 20px; left: 80%; animation-duration: 12s; }
+
+/* The Floating Animation */
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.floating-left {
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-right {
+    animation: float 8s ease-in-out infinite; /* Slightly slower */
+}
+
+/* Add a shadow that grows/shrinks to sell the effect */
+.container::after {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: 10%;
+    width: 80%;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    filter: blur(10px);
+    z-index: -1;
+}
+
+#results-screen {
+    animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+#creature-award {
+    filter: drop-shadow(0 0 15px rgba(255, 235, 59, 0.5));
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <title>Quiz in Progress!</title>
+</head>
+<body>
+    <div class="container">
+        <div id="timer-box" style="font-size: 2rem; color: #ffeb3b; margin-bottom: 20px;">
+            ⏱️ Time Left: <span id="time">30</span>s
+        </div>
+
+        <div id="quiz-container">
+            <h2 id="question">Loading Question... 🐙</h2>
+            <div id="options-box" style="display: flex; flex-direction: column; gap: 10px;">
+                </div>
+        </div>
+
+        <div id="results-screen" style="display: none;">
+    <h1 id="result-title">Quest Complete! ⚓</h1>
+    <div id="creature-award" style="font-size: 5rem; margin: 20px 0;"></div>
+    <h2 id="final-score-text">You collected 0 shells!</h2>
+    <p id="performance-msg"></p>
+    
+    <div style="margin-top: 30px;">
+        <button onclick="saveAndExit()" class="btn btn-coral">Save Score & Return</button>
+    </div>
+</div>
+    </div>
+
+    <script>
+    let questions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let timeLeft = 15; // 15 seconds per question
+    let timerInterval;
+
+    const genre = "<%= genre %>";
+    const questionEl = document.getElementById('question');
+    const optionsBox = document.getElementById('options-box');
+    const timeEl = document.getElementById('time');
+
+    // 1. Fetch questions from our API
+    async function startQuiz() {
+        const response = await fetch(`/api/questions/${genre}`);
+        questions = await response.json();
+        if (questions.length > 0) {
+            showQuestion();
+        } else {
+            questionEl.innerText = "No creatures found in this area! 🌊";
+        }
+    }
+
+    // 2. Display the current question
+    function showQuestion() {
+        resetTimer();
+        const q = questions[currentQuestionIndex];
+        questionEl.innerText = q.text;
+        optionsBox.innerHTML = '';
+
+        q.options.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.className = 'btn btn-sand';
+            btn.onclick = () => checkAnswer(index);
+            optionsBox.appendChild(btn);
+        });
+    }
+
+    // 3. Timer Logic
+    function resetTimer() {
+        clearInterval(timerInterval);
+        timeLeft = 15;
+        timeEl.innerText = timeLeft;
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            timeEl.innerText = timeLeft;
+            if (timeLeft <= 0) {
+                nextQuestion();
+            }
+        }, 1000);
+    }
+
+    // 4. Check Answer
+    function checkAnswer(selectedIndex) {
+        if (selectedIndex === questions[currentQuestionIndex].correctAnswer) {
+            score += 10;
+        }
+        nextQuestion();
+    }
+
+    // 5. Move to Next or Finish
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            showQuestion();
+        } else {
+            finishQuiz();
+        }
+    }
+
+    function finishQuiz() {
+    clearInterval(timerInterval);
+    
+    // Hide the quiz, show the results
+    document.getElementById('quiz-container').style.display = 'none';
+    document.getElementById('timer-box').style.display = 'none';
+    const resultsScreen = document.getElementById('results-screen');
+    resultsScreen.style.display = 'block';
+
+    const awardEl = document.getElementById('creature-award');
+    const msgEl = document.getElementById('performance-msg');
+    const scoreEl = document.getElementById('final-score-text');
+
+    scoreEl.innerText = `You collected ${score} shells! 🐚`;
+
+    // Performance-based awards
+    if (score >= 80) {
+        awardEl.innerText = "👑"; // Golden Crown Whale
+        msgEl.innerText = "Incredible! You are a Legend of the Deep!";
+    } else if (score >= 50) {
+        awardEl.innerText = "🐬"; // Clever Dolphin
+        msgEl.innerText = "Great job, Explorer! The ocean is proud.";
+    } else {
+        awardEl.innerText = "🐢"; // Steady Turtle
+        msgEl.innerText = "Keep diving! Practice makes a perfect pilot.";
+    }
+}
+
+// New function to save score and go back
+async function saveAndExit() {
+    // Note: In a real app, 'username' should come from your login session
+    const username = prompt("Enter your Pilot Name to confirm:");
+    if (username) {
+        await fetch('/api/save-score', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, score })
+        });
+    }
+    window.location.href = '/dashboard';
+}
+
+    startQuiz();
+</script>
+
+</body>
+</html>

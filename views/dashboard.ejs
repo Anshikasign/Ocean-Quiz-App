@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <title>Sea Station - Dashboard</title>
+</head>
+<body>
+    <div class="main-ocean-card floating-left">
+        
+        <div class="quest-section">
+            <h1 class="title">Pick Your Quest 🧭</h1>
+            <div class="genre-grid">
+                <a href="/quiz/science" class="btn btn-coral">🧬 Marine Science</a>
+                <a href="/quiz/mathematics" class="btn btn-sand">📐 Deep Sea Math</a>
+                <a href="/quiz/history" class="btn btn-teal">📜 Ancient Shipwrecks</a>
+                <a href="/quiz/geography" class="btn btn-purple">🗺️ Ocean Mapping</a>
+            </div>
+        </div>
+
+        <div class="leaderboard-section">
+            <h2 class="yellow-text">🏆 Sea Legends</h2>
+            <ul class="score-list">
+                <% leaderboard.forEach((player, index) => { %>
+                    <li class="score-item">
+                        <span><%= index + 1 %>. <strong><%= player.username %></strong></span>
+                        <span class="shell-score"><%= player.highScore %> 🐚</span>
+                    </li>
+                <% }) %>
+            </ul>
+        </div>
+
+    </div>
+</body>
+</html>
